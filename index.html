@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Privat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #1e1e1e;
+            color: white;
+        }
+        #chat-box {
+            width: 400px;
+            height: 300px;
+            overflow-y: auto;
+            margin: 20px auto;
+            border: 2px solid #555;
+            padding: 10px;
+            border-radius: 10px;
+            background: #2c2c2c;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background: #0078ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005fcc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chat Privat</h1>
+    <div id="chat-box"></div>
+    <input id="message" type="text" placeholder="Scrie un mesaj...">
+    <button onclick="sendMessage()">Trimite</button>
+
+    <script>
+        const socket = io();
+
+        socket.on("message", function(msg) {
+            const box = document.getElementById("chat-box");
+            box.innerHTML += `<p>${msg}</p>`;
+            box.scrollTop = box.scrollHeight;
+        });
+
+        function sendMessage() {
+            const input = document.getElementById("message");
+            if (input.value.trim() !== "") {
+                socket.send(input.value);
+                input.value = "";
+            }
+        }
+    </script>
+</body>
+</html>
